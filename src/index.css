@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", "Trebuchet MS", sans-serif;
+  color: #12222d;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(239, 111, 79, 0.2), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(19, 135, 125, 0.18), transparent 30%),
+    linear-gradient(135deg, #fff9ee 0%, #fff5e8 100%);
+}
+
+#root {
+  min-height: 100vh;
+}

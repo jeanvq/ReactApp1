@@ -1,0 +1,267 @@
+:root {
+  --paper: #fff8ef;
+  --ink: #12222d;
+  --ink-soft: #3f5560;
+  --surface: rgba(255, 255, 255, 0.78);
+  --line: rgba(18, 34, 45, 0.12);
+  --brand: #ef6f4f;
+  --brand-deep: #d74f30;
+  --ok: #198754;
+  --danger: #bb2d3b;
+  --shadow: 0 22px 44px rgba(9, 22, 36, 0.12);
+}
+
+.app {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding: 40px 22px 52px;
+}
+
+.hero {
+  text-align: left;
+  margin-bottom: 26px;
+  animation: slide-in 520ms ease-out;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--brand-deep);
+}
+
+h1 {
+  margin: 8px 0 10px;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-soft);
+  width: min(64ch, 100%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.controls,
+.timerCard,
+.sessionsCard,
+.summaryCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  animation: rise 480ms ease-out;
+}
+
+.label {
+  display: block;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  outline: none;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.85);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.input:focus {
+  border-color: rgba(239, 111, 79, 0.82);
+  box-shadow: 0 0 0 4px rgba(239, 111, 79, 0.16);
+}
+
+.buttonRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-weight: 600;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(18, 34, 45, 0.28);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: #fff;
+  border: 1px solid rgba(215, 79, 48, 0.8);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.timerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.timerTitle,
+.sessionsTitle,
+.summaryTitle {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  color: var(--ink);
+  font-size: 1.08rem;
+}
+
+.statusDot {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.statusDot.on {
+  color: var(--ok);
+  border-color: rgba(25, 135, 84, 0.32);
+  background: rgba(25, 135, 84, 0.08);
+}
+
+.statusDot.off {
+  color: var(--danger);
+  border-color: rgba(187, 45, 59, 0.26);
+  background: rgba(187, 45, 59, 0.08);
+}
+
+.activeTask {
+  margin: 12px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.timerValue {
+  margin-top: 10px;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.timerPretty {
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.summaryValue {
+  margin-top: 8px;
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--brand-deep);
+}
+
+.empty {
+  margin: 2px 0 0;
+  color: var(--ink-soft);
+}
+
+.sessionList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sessionItem {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed rgba(18, 34, 45, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.sessionTask {
+  font-family: "Space Grotesk", "Avenir Next", sans-serif;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.sessionMeta {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.muted {
+  color: #5f7480;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    padding: 30px 14px 40px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
